@@ -584,6 +584,50 @@
       color: var(--text-muted);
     }
 
+    .video-stage {
+  background: #050810;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.demo-video {
+  width: auto;
+  max-width: 100%;
+  max-height: 400px;
+  border-radius: 8px;
+  display: block;
+}
+
+.chapter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.chapter-btn {
+  background: var(--bg-chip);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.chapter-btn:hover,
+.chapter-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
     .project-head {
       display: flex;
       align-items: flex-start;
@@ -1251,15 +1295,30 @@
               <div class="demo-frame">
                 <div class="demo-top">
                   <div class="demo-dots"><span></span><span></span><span></span></div>
-                  <span class="mono">v1.0.15 &bull; 13 Signed CI/CD Releases</span>
+                  <span class="mono">0 Permissions &bull; Full Walkthrough (3:18)</span>
                 </div>
-                <div class="demo-pipeline">
-                  <span class="pipe-step">DocumentCameraActivity</span>
-                  <span class="pipe-step">PdfCompressionModule.kt</span>
-                  <span class="pipe-step">Highlight / Edit / Sign</span>
-                  <span class="pipe-step">Offline DOCX &amp; SheetJS</span>
+                <div class="video-stage">
+                  <video
+                    id="safeshareVideo"
+                    class="demo-video"
+                    controls
+                    playsinline
+                    muted
+                    preload="metadata"
+                  >
+                    <source src="assets/safeshare-demo.mp4" type="video/mp4" />
+                    Your browser does not support HTML5 video.
+                  </video>
                 </div>
-                <div class="demo-caption">Private Android Repo &bull; Automated GitHub Actions signed release pipeline</div>
+                <div class="chapter-row" role="group" aria-label="SafeShare video chapters">
+                  <button class="chapter-btn active" type="button" data-seek-target="safeshareVideo" data-time="0">0:00 Privacy Proof</button>
+                  <button class="chapter-btn" type="button" data-seek-target="safeshareVideo" data-time="21">0:21 Receipt + Spotlight</button>
+                  <button class="chapter-btn" type="button" data-seek-target="safeshareVideo" data-time="70">1:10 KYC A4 Pack</button>
+                  <button class="chapter-btn" type="button" data-seek-target="safeshareVideo" data-time="108">1:48 PDF Pipeline</button>
+                  <button class="chapter-btn" type="button" data-seek-target="safeshareVideo" data-time="150">2:30 Dev Secrets</button>
+                  <button class="chapter-btn" type="button" data-seek-target="safeshareVideo" data-time="182">3:02 Lossless Video</button>
+                </div>
+                <div class="demo-caption">Recorded in Airplane Mode on a clean release build &bull; Click any timestamp to jump</div>
               </div>
 
               <div class="project-head">
@@ -1951,6 +2010,24 @@
         if (e.key === 'Escape') closeModal();
       });
     })();
+    document.querySelectorAll('[data-seek-target]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    const video = document.getElementById(btn.getAttribute('data-seek-target'));
+    const time = parseFloat(btn.getAttribute('data-time') || '0');
+    if (!video) return;
+
+    const group = btn.parentElement;
+    if (group) {
+      group.querySelectorAll('.chapter-btn').forEach(function (b) {
+        b.classList.remove('active');
+      });
+    }
+    btn.classList.add('active');
+
+    video.currentTime = time;
+    video.play().catch(function () {});
+  });
+});
   </script>
 </body>
 </html>
