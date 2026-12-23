@@ -1423,7 +1423,7 @@
             <div class="section-kicker">Services &amp; Transparent Pricing</div>
             <h2 class="section-title">Clear Scope, Direct Engineering, No Agency Markup</h2>
             <p class="section-desc">
-              Available for milestone-based fixed quotes or hourly engagements ($25–$40/hr). Payments accepted via direct international transfer, PayPal, Fiverr, or Upwork Direct Contracts escrow.
+              Available for independent, non-competing mobile and web projects on milestone-based fixed quotes or hourly engagements ($25–$40/hr) via direct international transfer, PayPal, or Upwork Direct Contracts escrow.
             </p>
           </div>
         </div>
@@ -1503,9 +1503,9 @@
         <div class="section-head">
           <div>
             <div class="section-kicker">Track Record</div>
-            <h2 class="section-title">Production Engineering Experience</h2>
+            <h2 class="section-title">Production Engineering &amp; Industry Experience</h2>
             <p class="section-desc">
-              Shipping production mobile apps, real-time web systems, and tested backend APIs across startups and enterprise teams.
+              Shipping production mobile apps, real-time web systems, tested backend APIs, and enterprise analytics across startups and Fortune 500 teams.
             </p>
           </div>
         </div>
@@ -1514,13 +1514,13 @@
           <article class="exp-card">
             <div class="exp-top">
               <div>
-                <span class="exp-role">Software Engineer</span> &mdash;
-                <span class="exp-company">Synchrony Financials</span>
+                <span class="exp-role">Data &amp; Analytics</span> &mdash;
+                <span class="exp-company">Major US Consumer Financial Services Firm</span>
               </div>
               <span class="exp-date">Current Role</span>
             </div>
             <p style="font-size: 0.9rem; color: var(--text-muted);">
-              Engineering enterprise software systems in a regulated financial services environment. Available strictly outside work hours for independent, non-competing mobile, full-stack, and Play Store rescue engagements.
+              Working in data and analytics within a regulated US enterprise financial services environment. Full employment history and references are available on LinkedIn and resume.
             </p>
           </article>
 
@@ -1663,9 +1663,9 @@
         <div class="section-head">
           <div>
             <div class="section-kicker">Get In Touch</div>
-            <h2 class="section-title">Have a Play Store Blocker, App Build, or Dashboard to Ship?</h2>
+            <h2 class="section-title">Have a Play Store Blocker, App Build, or Engineering Role to Discuss?</h2>
             <p class="section-desc">
-              Send a short brief with your tech stack and target timeline. I typically reply within a few hours (evening IST / US EST &amp; UK/EU overlap).
+              Send a short brief with your tech stack and timeline—or reach out regarding full-time engineering roles and collaborations. I typically reply within a few hours (evening IST / US EST &amp; UK/EU overlap).
             </p>
           </div>
         </div>
@@ -1740,16 +1740,16 @@
                   <option value="Offline PDF / Document App">Offline PDF / Privacy / Document Utility App</option>
                   <option value="Full-Stack Web App / Dashboard">Full-Stack Web App / Admin Dashboard (React/Next.js/Node)</option>
                   <option value="ML / Python Integration">AI / ML or Python API Integration</option>
+                  <option value="Full-Time Software Engineering Role">Full-Time Software Engineering Role</option>
                 </select>
               </div>
 
               <div>
                 <label for="projectDetails">Stack, Error Message, or Goals</label>
-                <textarea id="projectDetails" placeholder="Share your framework version (e.g., RN 0.74 / Flutter / Next.js), timeline, and target budget range..." required></textarea>
+                <textarea id="projectDetails" placeholder="Share your framework version (e.g., RN 0.74 / Flutter / Next.js), timeline, role details, or target budget range..." required></textarea>
               </div>
 
               <button type="submit" class="btn btn-primary">Compose Email Brief &rarr;</button>
-              <!-- <p class="form-note">Opens your email client pre-filled with your brief—works cleanly on static hosting with zero trackers.</p> -->
             </form>
           </div>
         </div>
@@ -1872,12 +1872,12 @@
         const type = projectTypeSelect.value;
         const details = document.getElementById('projectDetails').value.trim();
 
-        const subject = encodeURIComponent('[Project Inquiry] ' + type + ' — ' + name);
+        const subject = encodeURIComponent('[Inquiry] ' + type + ' — ' + name);
         const body = encodeURIComponent(
           'Hi Aminul,\n\n' +
           'Name / Company: ' + name + '\n' +
-          'Service Needed: ' + type + '\n\n' +
-          'Project Details:\n' + details + '\n'
+          'Topic: ' + type + '\n\n' +
+          'Details:\n' + details + '\n'
         );
         window.location.href = 'mailto:' + emailStr + '?subject=' + subject + '&body=' + body;
       });
