@@ -535,7 +535,7 @@
       border: 1px dashed var(--border-strong);
       background: var(--bg-elevated);
       border-radius: 10px;
-      padding: 18px;
+      padding: 16px;
       margin-bottom: 18px;
       position: relative;
       overflow: hidden;
@@ -562,71 +562,54 @@
       background: var(--border-strong);
     }
 
-    .demo-pipeline {
+    .video-stage {
+      background: #050810;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      justify-content: center;
       margin-bottom: 10px;
     }
 
-    .pipe-step {
+    .demo-video {
+      width: auto;
+      max-width: 100%;
+      max-height: 400px;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .chapter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .chapter-btn {
       background: var(--bg-chip);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px 9px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
       color: var(--text-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+
+    .chapter-btn:hover,
+    .chapter-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .demo-caption {
       font-size: 0.78rem;
       color: var(--text-muted);
     }
-
-    .video-stage {
-  background: #050810;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px;
-  display: flex;
-  justify-content: center;
-  margin-bottom: 10px;
-}
-
-.demo-video {
-  width: auto;
-  max-width: 100%;
-  max-height: 400px;
-  border-radius: 8px;
-  display: block;
-}
-
-.chapter-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 8px;
-}
-
-.chapter-btn {
-  background: var(--bg-chip);
-  border: 1px solid var(--border);
-  color: var(--text-soft);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
-  padding: 4px 8px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: border-color 0.15s, color 0.15s, background 0.15s;
-}
-
-.chapter-btn:hover,
-.chapter-btn.active {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
-}
 
     .project-head {
       display: flex;
@@ -1231,7 +1214,7 @@
             <div class="section-kicker">Proof of Work</div>
             <h2 class="section-title">Flagship Native Android Apps &amp; Public Codebases</h2>
             <p class="section-desc">
-              My two newest Android products live in private repositories—click <strong>Technical Breakdown</strong> on either card to inspect the Kotlin native architecture, or browse my public repositories below.
+              Watch the full Airplane-Mode walkthroughs for my two newest private Android apps below—click any chapter pill to jump straight to a feature, click <strong>Technical Breakdown</strong> for the Kotlin architecture, or browse my public repositories underneath.
             </p>
           </div>
           <div class="filter-row" role="group" aria-label="Filter projects by category">
@@ -1248,15 +1231,30 @@
               <div class="demo-frame">
                 <div class="demo-top">
                   <div class="demo-dots"><span></span><span></span><span></span></div>
-                  <span class="mono">0 Permissions &bull; INTERNET Stripped</span>
+                  <span class="mono">0 Permissions &bull; Full Walkthrough (3:18)</span>
                 </div>
-                <div class="demo-pipeline">
-                  <span class="pipe-step">Share Sheet / ACTION_PROCESS_TEXT</span>
-                  <span class="pipe-step">ML Kit OCR + Faces + QR</span>
-                  <span class="pipe-step">MediaMuxer / PDFBox</span>
-                  <span class="pipe-step">&lt; 200 KB Verified Clean</span>
+                <div class="video-stage">
+                  <video
+                    id="safeshareVideo"
+                    class="demo-video"
+                    controls
+                    playsinline
+                    muted
+                    preload="metadata"
+                  >
+                    <source src="assets/safeshare-demo.mp4" type="video/mp4" />
+                    Your browser does not support HTML5 video.
+                  </video>
                 </div>
-                <div class="demo-caption">Private Android Repo &bull; Live screen-recording walkthrough available on request</div>
+                <div class="chapter-row" role="group" aria-label="SafeShare video chapters">
+                  <button class="chapter-btn active" type="button" data-seek-target="safeshareVideo" data-time="0">0:00 Privacy Proof</button>
+                  <button class="chapter-btn" type="button" data-seek-target="safeshareVideo" data-time="21">0:21 Receipt + Spotlight</button>
+                  <button class="chapter-btn" type="button" data-seek-target="safeshareVideo" data-time="70">1:10 KYC A4 Pack</button>
+                  <button class="chapter-btn" type="button" data-seek-target="safeshareVideo" data-time="108">1:48 PDF Pipeline</button>
+                  <button class="chapter-btn" type="button" data-seek-target="safeshareVideo" data-time="150">2:30 Dev Secrets</button>
+                  <button class="chapter-btn" type="button" data-seek-target="safeshareVideo" data-time="182">3:02 Lossless Video</button>
+                </div>
+                <div class="demo-caption">Recorded in Airplane Mode on a clean release build &bull; Click any timestamp to jump</div>
               </div>
 
               <div class="project-head">
@@ -1295,30 +1293,30 @@
               <div class="demo-frame">
                 <div class="demo-top">
                   <div class="demo-dots"><span></span><span></span><span></span></div>
-                  <span class="mono">0 Permissions &bull; Full Walkthrough (3:18)</span>
+                  <span class="mono">v1.0.15 &bull; Full Walkthrough (5:13)</span>
                 </div>
                 <div class="video-stage">
                   <video
-                    id="safeshareVideo"
+                    id="docslimVideo"
                     class="demo-video"
                     controls
                     playsinline
                     muted
                     preload="metadata"
                   >
-                    <source src="assets/safeshare-demo.mp4" type="video/mp4" />
+                    <source src="assets/docslim-demo.mp4" type="video/mp4" />
                     Your browser does not support HTML5 video.
                   </video>
                 </div>
-                <div class="chapter-row" role="group" aria-label="SafeShare video chapters">
-                  <button class="chapter-btn active" type="button" data-seek-target="safeshareVideo" data-time="0">0:00 Privacy Proof</button>
-                  <button class="chapter-btn" type="button" data-seek-target="safeshareVideo" data-time="21">0:21 Receipt + Spotlight</button>
-                  <button class="chapter-btn" type="button" data-seek-target="safeshareVideo" data-time="70">1:10 KYC A4 Pack</button>
-                  <button class="chapter-btn" type="button" data-seek-target="safeshareVideo" data-time="108">1:48 PDF Pipeline</button>
-                  <button class="chapter-btn" type="button" data-seek-target="safeshareVideo" data-time="150">2:30 Dev Secrets</button>
-                  <button class="chapter-btn" type="button" data-seek-target="safeshareVideo" data-time="182">3:02 Lossless Video</button>
+                <div class="chapter-row" role="group" aria-label="DocSlim video chapters">
+                  <button class="chapter-btn active" type="button" data-seek-target="docslimVideo" data-time="12">0:12 Compress (6.2MB&rarr;298KB)</button>
+                  <button class="chapter-btn" type="button" data-seek-target="docslimVideo" data-time="36">0:36 Edit &amp; Sign</button>
+                  <button class="chapter-btn" type="button" data-seek-target="docslimVideo" data-time="132">2:12 Merge to A4</button>
+                  <button class="chapter-btn" type="button" data-seek-target="docslimVideo" data-time="160">2:40 Unlock PDF</button>
+                  <button class="chapter-btn" type="button" data-seek-target="docslimVideo" data-time="184">3:04 Watermark</button>
+                  <button class="chapter-btn" type="button" data-seek-target="docslimVideo" data-time="254">4:14 Offline Excel/DOCX/CSV</button>
                 </div>
-                <div class="demo-caption">Recorded in Airplane Mode on a clean release build &bull; Click any timestamp to jump</div>
+                <div class="demo-caption">Recorded in Airplane Mode &bull; Click any timestamp to jump</div>
               </div>
 
               <div class="project-head">
@@ -2009,25 +2007,49 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeModal();
       });
-    })();
-    document.querySelectorAll('[data-seek-target]').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    const video = document.getElementById(btn.getAttribute('data-seek-target'));
-    const time = parseFloat(btn.getAttribute('data-time') || '0');
-    if (!video) return;
 
-    const group = btn.parentElement;
-    if (group) {
-      group.querySelectorAll('.chapter-btn').forEach(function (b) {
-        b.classList.remove('active');
+      document.querySelectorAll('.chapter-row').forEach(function (row) {
+        const buttons = Array.from(row.querySelectorAll('[data-seek-target]'));
+        if (!buttons.length) return;
+        const targetId = buttons[0].getAttribute('data-seek-target');
+        const video = document.getElementById(targetId);
+        if (!video) return;
+
+        function setActive(activeBtn) {
+          buttons.forEach(function (b) { b.classList.remove('active'); });
+          if (activeBtn) activeBtn.classList.add('active');
+        }
+
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const time = parseFloat(btn.getAttribute('data-time') || '0');
+            setActive(btn);
+
+            function seekAndPlay() {
+              video.currentTime = time;
+              video.play().catch(function () {});
+            }
+
+            if (video.readyState >= 1) {
+              seekAndPlay();
+            } else {
+              video.addEventListener('loadedmetadata', seekAndPlay, { once: true });
+              video.load();
+            }
+          });
+        });
+
+        video.addEventListener('timeupdate', function () {
+          const current = video.currentTime;
+          let currentBtn = buttons[0];
+          for (let i = 0; i < buttons.length; i++) {
+            const t = parseFloat(buttons[i].getAttribute('data-time') || '0');
+            if (current >= t) currentBtn = buttons[i];
+          }
+          setActive(currentBtn);
+        });
       });
-    }
-    btn.classList.add('active');
-
-    video.currentTime = time;
-    video.play().catch(function () {});
-  });
-});
+    })();
   </script>
 </body>
 </html>
