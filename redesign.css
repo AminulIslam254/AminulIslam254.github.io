@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap');
+/* ===== Redesign layer ===== */
+:root{--bg:#0f1618;--bg-elevated:#131c1f;--bg-card:#172225;--bg-chip:#1d2a2e;--border:#2a3a3f;--border-strong:#46606a;--text:#edf4f2;--text-muted:#9db0b0;--text-soft:#ccd9d7;--accent:#5fe0a8;--accent-hover:#86ebc0;--accent-soft:rgba(95,224,168,.12);--teal:#5fe0a8;--teal-soft:rgba(95,224,168,.12);--on-accent:#08231a;--radius:6px;--shadow:none}
+[data-theme="light"]{--bg:#f7f9f8;--bg-elevated:#eef2f1;--bg-card:#fff;--bg-chip:#eef2f1;--border:#d6dfdd;--border-strong:#9fb0ad;--text:#0f1f1d;--text-muted:#4a5f5c;--text-soft:#2b3f3c;--accent:#08754f;--accent-hover:#065c3e;--accent-soft:rgba(8,117,79,.09);--teal:#08754f;--teal-soft:rgba(8,117,79,.09);--on-accent:#fff}
+body{font-family:'Instrument Sans',system-ui,sans-serif}
+h1,h2,h3,.brand,.section-title,.cred-num,.price-val,.rate-main{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+.container{max-width:1120px}
+.urgency-bar{background:var(--bg-elevated)}
+.brand-mark{background:var(--accent);color:var(--on-accent)}
+.btn{border-radius:6px}.btn-primary,.filter-btn.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn-primary:hover{background:var(--accent-hover)}
+:focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px}
+section{padding:88px 0;scroll-margin-top:64px}
+.hero{padding:88px 0 64px}
+h1{font-size:clamp(2.4rem,5.4vw,4.1rem);line-height:1.04;max-width:14ch}
+.gradient-text,[data-theme="light"] .gradient-text{background:none;-webkit-text-fill-color:currentColor;color:inherit}
+.hero-sub{font-size:1.12rem;max-width:56ch}
+.status-pill{background:none;border:0;padding:0;font-size:.9rem}
+.spotlight-card{border-top:3px solid var(--accent)}
+.badge{background:none;padding:0;font-weight:600;color:var(--text-muted)}
+.cred-strip{padding:0}
+.cred-grid{gap:0;border-block:1px solid var(--border);padding-block:8px}
+.cred-item{background:none;border:0;border-radius:0}
+.cred-num{font-size:1.8rem}
+.section-kicker,.demo-dots{display:none}
+.section-title{font-size:clamp(1.9rem,3.6vw,2.7rem)}
+.skill-label,.price-label,.contact-key,.modal-body h4{text-transform:none;letter-spacing:0}
+.filter-btn{border-radius:6px}
+/* Flagship apps: video beside details */
+.flagship-grid{grid-template-columns:1fr;gap:64px;margin-bottom:72px}
+.project-card{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:32px 0 0}
+.project-card:hover,.repo-card:hover{transform:none}
+.project-card>div:first-child{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);column-gap:48px;align-content:start;grid-template-rows:repeat(4,auto) 1fr}
+.project-card .demo-frame{grid-column:1;grid-row:1/span 5;border:0;padding:0;background:none;margin:0}
+.project-card>div:first-child>:not(.demo-frame){grid-column:2}
+.project-card:nth-child(even)>div:first-child{grid-template-columns:minmax(0,1fr) minmax(0,360px)}
+.project-card:nth-child(even) .demo-frame{grid-column:2}
+.project-card:nth-child(even)>div:first-child>:not(.demo-frame){grid-column:1}
+.project-title{font-size:2.2rem}.project-summary{font-size:1.05rem}
+.card-footer{border:0;justify-content:flex-start;padding-top:20px}
+.video-stage{background:var(--bg-elevated);padding:16px}
+.demo-video{max-height:560px}
+/* Repos: compact list */
+.repo-grid{grid-template-columns:1fr;gap:0;border-bottom:1px solid var(--border)}
+.repo-card{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:24px 0;flex-direction:row;align-items:center;gap:32px}
+.repo-card>div{flex:1}.repo-card p{max-width:70ch}.repo-card .tag-row{margin:0}
+.repo-card>.btn{flex-shrink:0}
+.project-card.hidden,.repo-card.hidden{display:none}
+.tag{font-family:inherit;font-size:.8rem;background:none}
+@media(max-width:860px){
+.project-card>div:first-child,.project-card:nth-child(even)>div:first-child{display:block}
+.project-card .demo-frame{margin-bottom:24px}
+.repo-card{flex-direction:column;align-items:flex-start;gap:14px}}
+@media(max-width:680px){section,.hero{padding:56px 0}.brand span:last-child{display:none}.cred-num{font-size:1.4rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
